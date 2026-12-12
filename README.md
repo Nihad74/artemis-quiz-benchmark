@@ -1,6 +1,6 @@
 # Artemis quiz benchmark
 
-Benchmark tools of a master's thesis about the quiz module of [Artemis](https://github.com/ls1intum/Artemis). The
+Benchmark tools of a bachelor's thesis about the quiz module of [Artemis](https://github.com/ls1intum/Artemis). The
 thesis compares the relational persistence of quiz answers and statistics (`43bafcee17c`) with JSON persistence and
 statistics calculated on demand (`8325896e0b4`). Track A counts database work, Track B measures runtime under load, and
 Track C measures the API contract and the client integration code. Track C measures the candidate at `8d947604b7d`, which
