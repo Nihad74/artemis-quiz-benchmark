@@ -1,0 +1,16 @@
+diff --git a/gradle/test.gradle b/gradle/test.gradle
+index 2e15efe81a9..85801458207 100644
+--- a/gradle/test.gradle
++++ b/gradle/test.gradle
+@@ -28,6 +28,11 @@ tasks.withType(Test).configureEach {
+     // Pass weaviate server version to integration tests
+     systemProperty 'weaviate.server.version', findProperty('weaviate_server_version')
+ 
++    // Thesis benchmark adapter: forward the opt-in flag as later develop commits do (gradle/test.gradle there).
++    if (System.getProperty('artemis.benchmark') != null) {
++        systemProperty 'artemis.benchmark', System.getProperty('artemis.benchmark')
++    }
++
+     // Pin the Ryuk container image version (Testcontainers reads this env var)
+     environment 'TESTCONTAINERS_RYUK_CONTAINER_IMAGE', "testcontainers/ryuk:${findProperty('ryuk_version')}"
+ 
